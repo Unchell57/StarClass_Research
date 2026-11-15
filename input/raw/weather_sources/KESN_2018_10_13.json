@@ -1,0 +1,15 @@
+{
+  "url": "https://www.wunderground.com/history/daily/us/md/oxford/KESN/date/2018-10-13",
+  "observations": 41,
+  "precipitation": [
+    "0 mm"
+  ],
+  "conditions": [
+    "Cloudy",
+    "Fair",
+    "Light Drizzle",
+    "Light Rain",
+    "Mostly Cloudy",
+    "Partly Cloudy"
+  ]
+}

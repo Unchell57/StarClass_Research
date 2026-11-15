@@ -1,0 +1,12 @@
+{
+  "url": "https://www.wunderground.com/history/daily/us/fl/miami/KMIA/date/2016-4-16",
+  "observations": 24,
+  "precipitation": [
+    "0 mm"
+  ],
+  "conditions": [
+    "Cloudy",
+    "Mostly Cloudy",
+    "Partly Cloudy"
+  ]
+}

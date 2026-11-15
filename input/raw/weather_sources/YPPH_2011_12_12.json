@@ -1,0 +1,15 @@
+{
+  "url": "https://www.wunderground.com/history/daily/au/perth/YPPH/date/2011-12-12",
+  "observations": 72,
+  "precipitation": [
+    "-"
+  ],
+  "conditions": [
+    "Cloudy",
+    "Cloudy / Windy",
+    "Fair",
+    "Fair / Windy",
+    "Mostly Cloudy",
+    "Mostly Cloudy / Windy"
+  ]
+}

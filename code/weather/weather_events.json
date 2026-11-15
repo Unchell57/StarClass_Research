@@ -1,0 +1,192 @@
+[
+  {
+    "year": 2001,
+    "city": "Medemblik",
+    "country": "NED",
+    "station": "EHKD",
+    "lat": 52.772,
+    "lon": 5.105,
+    "dates": "08-05 08-06 08-07 08-09 08-10",
+    "note": "Six races on five dates explicitly dated in the report."
+  },
+  {
+    "year": 2002,
+    "city": "Marina del Rey",
+    "country": "USA",
+    "station": "KLAX",
+    "lat": 33.98,
+    "lon": -118.45,
+    "dates": "08-18 08-19 08-20 08-21 08-22 08-23",
+    "note": "Six daily races, August 18-23; calendar/details/2002-star-worlds1 and sailing.org/2002/08/09/75-stars-will-race/ corroborate dates."
+  },
+  {
+    "year": 2003,
+    "city": "Cadiz",
+    "country": "ESP",
+    "station": "LEJR",
+    "lat": 36.53,
+    "lon": -6.29,
+    "dates": "09-16 09-17 09-18 09-19 09-20 09-21",
+    "note": "September 15 cancelled. History heading ends September 20 incorrectly. Final September 21 confirmed by Star Class results PDF and World Sailing report dated September 21."
+  },
+  {
+    "year": 2004,
+    "city": "Gaeta",
+    "country": "ITA",
+    "station": "LIRL",
+    "lat": 41.21,
+    "lon": 13.57,
+    "dates": "04-25 04-26 04-29 05-01",
+    "note": "April 27, 28 and 30 cancelled; four completed races."
+  },
+  {
+    "year": 2005,
+    "city": "Buenos Aires",
+    "country": "ARG",
+    "station": "SABE",
+    "lat": -34.6,
+    "lon": -58.38,
+    "dates": "02-12 02-13 02-14 02-15 02-17 02-18",
+    "note": "Six races; February 16 lay day."
+  },
+  {
+    "year": 2006,
+    "city": "San Francisco",
+    "country": "USA",
+    "station": "KSFO",
+    "lat": 37.77,
+    "lon": -122.42,
+    "dates": "10-01 10-02 10-03 10-04 10-05 10-06",
+    "note": "Six consecutive race days in the report."
+  },
+  {
+    "year": 2007,
+    "city": "Cascais",
+    "country": "POR",
+    "station": "LPCS",
+    "lat": 38.7,
+    "lon": -9.42,
+    "dates": "07-03 07-04 07-05 07-07 07-08",
+    "note": "July 6 lay day. July 9 medal race abandoned; excluded."
+  },
+  {
+    "year": 2008,
+    "city": "Miami",
+    "country": "USA",
+    "station": "KMIA",
+    "lat": 25.76,
+    "lon": -80.19,
+    "dates": "04-11 04-12 04-13 04-15 04-16 04-17",
+    "note": "Lay day after race three on April 14; six races April 11-17 per original results PDF."
+  },
+  {
+    "year": 2009,
+    "city": "Varberg",
+    "country": "SWE",
+    "station": "ESGG",
+    "lat": 57.11,
+    "lon": 12.25,
+    "dates": "08-02 08-03 08-05 08-06 08-08",
+    "note": "August 1 practice excluded; August 4 and 7 cancelled. Halmstad ESMT monthly archive returned no observation rows."
+  },
+  {
+    "year": 2010,
+    "city": "Rio de Janeiro",
+    "country": "BRA",
+    "station": "SBRJ",
+    "lat": -22.91,
+    "lon": -43.17,
+    "dates": "01-16 01-17 01-18 01-19 01-20 01-21",
+    "note": "Six explicitly dated daily reports."
+  },
+  {
+    "year": 2011,
+    "city": "Perth",
+    "country": "AUS",
+    "station": "YPPH",
+    "lat": -31.95,
+    "lon": 115.86,
+    "dates": "12-11 12-12 12-13 12-14 12-16 12-17",
+    "note": "December 15 lay day; December 17 medal race included. Racing off Fremantle; distance is to Perth city centre."
+  },
+  {
+    "year": 2012,
+    "city": "Hyeres",
+    "country": "FRA",
+    "station": "LFTH",
+    "lat": 43.12,
+    "lon": 6.13,
+    "dates": "05-05 05-06 05-07 05-08 05-10 05-11",
+    "note": "May 9 Wednesday lay day; six daily races."
+  },
+  {
+    "year": 2013,
+    "city": "San Diego",
+    "country": "USA",
+    "station": "KSAN",
+    "lat": 32.72,
+    "lon": -117.16,
+    "dates": "09-01 09-02 09-03 09-04 09-05 09-06",
+    "note": "Race dates corroborated by worlds.starchampionships.org/archive/2013 schedule and reports."
+  },
+  {
+    "year": 2014,
+    "city": "Malcesine",
+    "country": "ITA",
+    "station": "LIPX",
+    "lat": 45.77,
+    "lon": 10.81,
+    "dates": "06-30 07-01 07-03 07-04 07-05",
+    "note": "July 2 race abandoned; two races July 3. City named in report; Lake Garda in heading."
+  },
+  {
+    "year": 2015,
+    "city": "Buenos Aires",
+    "country": "ARG",
+    "station": "SABE",
+    "lat": -34.6,
+    "lon": -58.38,
+    "dates": "11-03 11-04 11-05 11-06 11-07 11-08",
+    "note": "Report explicitly says Tuesday through Sunday November 8. Host club at San Isidro; distance is to Buenos Aires centre."
+  },
+  {
+    "year": 2016,
+    "city": "Miami",
+    "country": "USA",
+    "station": "KMIA",
+    "lat": 25.76,
+    "lon": -80.19,
+    "dates": "04-10 04-11 04-12 04-14 04-15 04-16",
+    "note": "Lay day after race three April 13; final race April 16."
+  },
+  {
+    "year": 2017,
+    "city": "Troense",
+    "country": "DEN",
+    "station": "EKOD",
+    "lat": 55.03,
+    "lon": 10.64,
+    "dates": "07-02 07-04 07-05 07-06 07-08",
+    "note": "July 3 cancelled, July 7 lay day; two races July 5. First race dated July 2 in Star Class Race_1.pdf. EKSF unavailable on WU. Odense is closer to Troense than Sonderborg by straight-line city-centre distance."
+  },
+  {
+    "year": 2018,
+    "city": "Oxford",
+    "country": "USA",
+    "station": "KESN",
+    "lat": 38.69,
+    "lon": -76.17,
+    "dates": "10-10 10-11 10-13",
+    "note": "Race days 1,2,5 cancelled; two races each on days 3,4,6. Reserve days October 14-15 unused."
+  },
+  {
+    "year": 2019,
+    "city": "Porto Cervo",
+    "country": "ITA",
+    "station": "LIEO",
+    "lat": 41.13,
+    "lon": 9.53,
+    "dates": "06-17 06-18 06-19 06-21 06-22",
+    "note": "June 20 cancelled; two races June 21; final June 22 explicitly identified in report."
+  }
+]

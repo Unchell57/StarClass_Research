@@ -1,0 +1,18 @@
+{
+  "url": "https://www.wunderground.com/history/daily/us/fl/miami/KMIA/date/2016-4-15",
+  "observations": 31,
+  "precipitation": [
+    "0 mm",
+    "2.54 mm",
+    "20.07 mm"
+  ],
+  "conditions": [
+    "Cloudy",
+    "Fair",
+    "Heavy T-Storm",
+    "Mostly Cloudy",
+    "Partly Cloudy",
+    "T-Storm",
+    "Thunder"
+  ]
+}

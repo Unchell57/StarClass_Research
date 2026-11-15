@@ -1,0 +1,18 @@
+{
+  "url": "https://www.wunderground.com/history/daily/us/ca/san-francisco/KSFO/date/2006-10-5",
+  "observations": 30,
+  "precipitation": [
+    "-",
+    "0.01 mm",
+    "0.25 mm",
+    "0.51 mm",
+    "1.02 mm",
+    "1.27 mm"
+  ],
+  "conditions": [
+    "Cloudy",
+    "Fair",
+    "Mostly Cloudy",
+    "Partly Cloudy"
+  ]
+}

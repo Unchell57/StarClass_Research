@@ -1,0 +1,16 @@
+{
+  "url": "https://www.wunderground.com/history/daily/us/fl/miami/KMIA/date/2008-4-12",
+  "observations": 24,
+  "precipitation": [
+    "-",
+    "0.01 mm",
+    "0.25 mm",
+    "0.51 mm",
+    "0.76 mm"
+  ],
+  "conditions": [
+    "Fair",
+    "Mostly Cloudy",
+    "Partly Cloudy"
+  ]
+}
