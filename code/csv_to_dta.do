@@ -5,7 +5,7 @@ set type double
 * Optional first argument overrides the project location after moving it.
 args project_root
 if `"`project_root'"' == "" {
-    local project_root "C:/Users/Вадимъ/Documents/ChatGPT/EconometricsProject"
+    local project_root "C:/Users/Вадимъ/Documents/Projects/StarClass_Research"
 }
 cd `"`project_root'"'
 confirm file "input/csv/final_panel.csv"

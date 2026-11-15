@@ -3,7 +3,7 @@ clear all
 set more off
 args project_root
 if `"`project_root'"' == "" {
-    local project_root "C:/Users/Вадимъ/Documents/ChatGPT/EconometricsProject"
+    local project_root "C:/Users/Вадимъ/Documents/Projects/StarClass_Research"
 }
 cd `"`project_root'"'
 confirm file "input/analysis.dta"
@@ -61,7 +61,11 @@ export_model log_experience_ols
 * Same outcome and sample permit comparison of fit and information criteria.
 estimates stats linear log_experience
 regress result_ratio `logs' if sample_main, vce(cluster year)
+estat ovtest
 export_model log_experience_cluster_year
+
+* Interection of skipper's and crew's ln experience
+regress result_ratio `logs' c.ln_skipper_exp#c.ln_crew_exp if sample_main, vce(cluster year)
 
 * Home-country dummy interaction required by the course.
 regress result_ratio c.ln_skipper_exp c.ln_crew_exp ///
@@ -93,6 +97,27 @@ margins, dydx(ln_joint_exp) at(wind_speed=(5 15 25))
 marginsplot, title("Joint experience and wind") ytitle("Effect on normalized placing")
 graph export "output/figures/experience_wind.png", replace width(1800)
 
+* Weather interactions with all three experience measures, with event effects.
+* Retain the home indicator as a control; no home interactions in this model.
+* Event effects absorb the main effects of temperature and wind speed.
+regress result_ratio c.ln_skipper_exp c.ln_crew_exp c.ln_joint_exp ///
+    i.home i.year ///
+    c.ln_skipper_exp#c.temperature c.ln_skipper_exp#c.wind_speed ///
+    c.ln_crew_exp#c.temperature c.ln_crew_exp#c.wind_speed ///
+    c.ln_joint_exp#c.temperature c.ln_joint_exp#c.wind_speed ///
+    if sample_main, vce(cluster year)
+estimates store weather_experience
+export_model weather_experience_interactions
+testparm c.ln_skipper_exp#c.temperature c.ln_skipper_exp#c.wind_speed ///
+    c.ln_crew_exp#c.temperature c.ln_crew_exp#c.wind_speed ///
+    c.ln_joint_exp#c.temperature c.ln_joint_exp#c.wind_speed
+
+* Parsimonious model on the same sample for direct comparison.
+regress result_ratio c.ln_skipper_exp c.ln_crew_exp ///
+    if sample_main, vce(cluster year)
+estimates store simple_experience
+export_model simple_experience
+
 foreach sample in sample_final sample_history {
     quietly count if `sample'
     if r(N)>30 {
@@ -100,17 +125,6 @@ foreach sample in sample_final sample_history {
         export_model sensitivity_`sample'
     }
 }
-* Rain coverage is limited. Fit only if there is sufficient event variation.
-egen byte event_tag = tag(year) if sample_rain
-quietly count if event_tag == 1
-if r(N)>=10 {
-    regress result_ratio `logs' c.rain_share if sample_rain, vce(cluster year)
-    export_model sensitivity_rain
-}
-else {
-    display "Rain model skipped: fewer than 10 championships with complete rain coverage."
-}
-
 * Exploratory serial-dependence diagnostic for recurring pairs in consecutive years.
 * This is a residual-lag check, not a formal Wooldridge panel test.
 xtset pair_numeric year

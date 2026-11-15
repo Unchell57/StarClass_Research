@@ -3,7 +3,7 @@ clear all
 set more off
 args project_root
 if `"`project_root'"' == "" {
-    local project_root "C:/Users/Вадимъ/Documents/ChatGPT/EconometricsProject"
+    local project_root "C:/Users/Вадимъ/Documents/Projects/StarClass_Research"
 }
 cd `"`project_root'"'
 confirm file "input/final.dta"
@@ -50,7 +50,6 @@ generate byte sample_main = model_ready == 1 & identity_uncertain == 0 ///
     & skipper_id != crew_id & !missing(result_ratio, home, skipper_exp, crew_exp, joint_exp, temperature, wind_speed)
 generate byte sample_final = sample_main & result_status == "final"
 generate byte sample_history = sample_main & history_unresolved_rows == 0
-generate byte sample_rain = sample_main & !missing(rain_share)
 label variable result_ratio "Championship place / field size (lower is better)"
 label variable skipper_exp "Skipper prior experience, source prev10 measure"
 label variable crew_exp "Crew prior experience, source prev10 measure"
