@@ -90,15 +90,19 @@ for year, entries in sample.groupby("year"):
 assert np.allclose(sample["result_ratio"], sample["place"] / sample["field_size"])
 experience = ["skipper_exp", "crew_exp", "joint_exp"]
 assert sample["joint_exp"].le(sample[experience[:2]].min(axis=1)).all()
+# Нетипичные наблюдения (таблица 3): частота крайних значений и конкретные выступления.
+counts = sample[experience]
+assert counts.ge(0).all().all() and counts.mod(1).eq(0).all().all()
 screen = sample[["result_ratio", *experience]]
-q1, q3 = screen.quantile(0.25), screen.quantile(0.75)
-spread = q3 - q1
-low, high = q1 - 1.5 * spread, q3 + 1.5 * spread
-flags = screen.lt(low) | screen.gt(high)
-pd.DataFrame({"q1": q1, "q3": q3, "low": low, "high": high,
-              "flagged": flags.sum()}).to_csv(tables / "description_outliers.csv",
-                                               index_label="variable")
-print("Distinct starts flagged by Tukey fences:", flags.any(axis=1).sum())
+minimum, maximum = screen.min(), screen.max()
+pd.DataFrame({"min": minimum, "max": maximum, "at_min": screen.eq(minimum).sum(),
+              "at_max": screen.eq(maximum).sum(), "median": screen.median()}
+             ).to_csv(tables / "description_outliers.csv", index_label="variable")
+at_max_experience = counts.eq(counts.max()).any(axis=1)
+cases = sample.loc[at_max_experience, ["year", "player1_name", "player2_name", "place",
+                                       "field_size", *experience]]
+cases.to_csv(tables / "description_extreme_starts.csv", index=False)
+print("Starts with maximum experience on at least one measure:", len(cases))
 print("Host championships:", events["host_country"].value_counts().to_dict())
 print("Represented teams' country codes:", sample["team_country"].nunique())
 
@@ -137,7 +141,7 @@ plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(6.55, 1.78), layout="constrained")
 groups = [sample.loc[sample["home"].eq(h), "result_ratio"] for h in (0, 1)]
-bp = ax.boxplot(groups, vert=False, widths=0.55, patch_artist=True,
+bp = ax.boxplot(groups, vert=False, whis=(0, 100), widths=0.55, patch_artist=True,
                 medianprops={"color": "#172936", "linewidth": 1.7})
 for box, color in zip(bp["boxes"], ["#b6c7d3", "#e5bc9f"]):
     box.set_facecolor(color)
