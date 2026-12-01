@@ -1,0 +1,18 @@
+{
+  "model": "model_2.2",
+  "N": 1299.0,
+  "championships": 18,
+  "estimator": "Championship fixed effects via i.year (LSDV), conventional covariance",
+  "r2_overall": 0.246990059836,
+  "r2_within": 0.246954823357,
+  "residual_df": 1278.0,
+  "reset_F": 0.560658145045,
+  "reset_df": 3.0,
+  "reset_df_r": 1275.0,
+  "reset_p": 0.641049023751,
+  "white_return_code": 0.0,
+  "white_chi2": 107.937037804299,
+  "white_df": 77.0,
+  "white_p": 0.011522024989,
+  "white_status": "computed"
+}
