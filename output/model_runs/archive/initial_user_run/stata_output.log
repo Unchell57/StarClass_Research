@@ -1,0 +1,218 @@
+ clear all
+
+. set more off
+
+. 
+. * 1. Директория проекта и датасет
+. cd "/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/St
+> arClass_Research"
+/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClas
+> s_Research
+
+. use "input/analysis.dta", clear
+
+. 
+. * 2. Регрессия
+. regress result_ratio ///
+>     player1_matches_prev10 ///
+>     player2_matches_prev10 ///
+>     if sample_main == 1
+
+      Source |       SS           df       MS      Number of obs  
+>  =     1,299
+-------------+----------------------------------   F(2, 1296)     
+>  =    188.52
+       Model |   24.391235         2  12.1956175   Prob > F       
+>  =    0.0000
+    Residual |  83.8413561     1,296  .064692404   R-squared      
+>  =    0.2254
+-------------+----------------------------------   Adj R-squared  
+>  =    0.2242
+       Total |  108.232591     1,298  .083384123   Root MSE       
+>  =    .25435
+
+------------------------------------------------------------------
+> ------------
+result_ratio | Coefficient  Std. err.      t    P>|t|     [95% con
+> f. interval]
+-------------+----------------------------------------------------
+> ------------
+player1_m~10 |  -.0304012   .0033898    -8.97   0.000    -.0370512
+>    -.0237512
+player2_m~10 |   -.039138    .003128   -12.51   0.000    -.0452744
+>    -.0330016
+       _cons |   .6328728   .0095982    65.94   0.000      .614043
+>     .6517025
+------------------------------------------------------------------
+> ------------
+
+. 
+. estimates store model_players
+
+. 
+. * 3. Тест Рамсея RESET
+. estat ovtest
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of result_ratio
+
+H0: Model has no omitted variables
+
+F(3, 1293) =   9.09
+  Prob > F = 0.0000
+
+. 
+. * 4. Тест Уайта
+. estat imtest, white
+
+White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+    chi2(5) =  24.19
+Prob > chi2 = 0.0002
+
+Cameron & Trivedi's decomposition of IM-test
+
+--------------------------------------------------
+              Source |       chi2     df         p
+---------------------+----------------------------
+  Heteroskedasticity |      24.19      5    0.0002
+            Skewness |      69.49      2    0.0000
+            Kurtosis |      71.10      1    0.0000
+---------------------+----------------------------
+               Total |     164.79      8    0.0000
+--------------------------------------------------
+
+. 
+. * 5. Остатки основной модели
+. predict double resid_players if e(sample), residuals
+(105 missing values generated)
+
+. 
+. * 6. Остатки по годам — яркие точки без прозрачности
+. twoway scatter resid_players year, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Год") ytitle("Остаток") ///
+>     title("Остатки по годам") ///
+>     name(residuals_year, replace)
+
+. 
+. * 7. Остатки по опыту игрока 1
+. twoway scatter resid_players player1_matches_prev10, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Опыт игрока 1") ytitle("Остаток") ///
+>     title("Остатки и опыт игрока 1") ///
+>     name(residuals_player1, replace)
+
+. 
+. * 8. Остатки по опыту игрока 2
+. twoway scatter resid_players player2_matches_prev10, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Опыт игрока 2") ytitle("Остаток") ///
+>     title("Остатки и опыт игрока 2") ///
+>     name(residuals_player2, replace)
+
+. 
+. * 9. Два графика по опыту в одном окне
+. graph combine residuals_player1 residuals_player2, ///
+>     cols(2) ycommon ///
+>     name(residuals_experience, replace)
+
+. 
+. 
+. * 10. ACF и Бройш–Годфри:
+. * отдельная регрессия для одной пары, НЕ для всей панели
+. preserve
+
+. 
+.     keep if sample_main == 1 & pair_id == "556_2082"
+(1,396 observations deleted)
+
+.     sort year
+
+.     isid year
+
+.     tsset year
+
+Time variable: year, 2005 to 2012
+        Delta: 1 unit
+
+. 
+.     regress result_ratio ///
+>         player1_matches_prev10 ///
+>         player2_matches_prev10
+
+      Source |       SS           df       MS      Number of obs  
+>  =         8
+-------------+----------------------------------   F(2, 5)        
+>  =      0.83
+       Model |  .004689263         2  .002344632   Prob > F       
+>  =    0.4893
+    Residual |    .0141663         5   .00283326   R-squared      
+>  =    0.2487
+-------------+----------------------------------   Adj R-squared  
+>  =   -0.0518
+       Total |  .018855563         7  .002693652   Root MSE       
+>  =    .05323
+
+------------------------------------------------------------------
+> ------------
+result_ratio | Coefficient  Std. err.      t    P>|t|     [95% con
+> f. interval]
+-------------+----------------------------------------------------
+> ------------
+player1_m~10 |  -.0872874   .0727238    -1.20   0.284    -.2742299
+>     .0996551
+player2_m~10 |   .0678968   .0602994     1.13   0.311    -.0871077
+>     .2229013
+       _cons |   .1606168   .0804318     2.00   0.102    -.0461397
+>     .3673734
+------------------------------------------------------------------
+> ------------
+
+. 
+.     predict double resid_pair if e(sample), residuals
+
+. 
+.     tsline resid_pair, ///
+>         lcolor(blue) ///
+>         yline(0, lcolor(red) lpattern(dash)) ///
+>         xtitle("Год") ytitle("Остаток") ///
+>         title("Остатки пары 556_2082") ///
+>         name(pair_residuals_time, replace)
+
+. 
+.     ac resid_pair, lags(3) ///
+>         title("ACF остатков пары 556_2082") ///
+>         name(pair_residuals_acf, replace)
+
+. 
+.     estat bgodfrey, lags(1) small
+
+Breusch–Godfrey LM test for autocorrelation
+------------------------------------------------------------------
+> ---------
+    lags(p)  |          F                  df                 Prob
+>  > F
+-------------+----------------------------------------------------
+> ---------
+       1     |        0.028           (  1,    4 )              0.
+> 8760
+------------------------------------------------------------------
+> ---------
+                        H0: no serial correlation
+
+. 
+. restore
+
+. 
+. * Возвращаем результаты основной модели
+. estimates restore model_players
+(results model_players are active now)
+
+. 
+end of do
