@@ -1,0 +1,65 @@
+{
+  "recorded_date": "2026-11-27",
+  "dataset": "/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/input/analysis.dta",
+  "dataset_sha256": "c7f2857912701534dbb91e1dd7d334c9ef56845a7ab44b8ad9b11940d2901e71",
+  "sample": "sample_main == 1",
+  "models": [
+    "model_1.1",
+    "model_1.2",
+    "model_1.3",
+    "model_2.1",
+    "model_2.2",
+    "model_2.3",
+    "model_3.1"
+  ],
+  "estimator": "OLS with intercept; conventional covariance",
+  "diagnostics": [
+    "Ramsey RESET",
+    "White"
+  ],
+  "model_2.1": {
+    "estimator": "Team fixed effects via explicit team indicators (LSDV), conventional covariance",
+    "fixed_effects": "pair_numeric",
+    "white_status": "not_computed",
+    "white_return_code": 900
+  },
+  "model_2.2": {
+    "estimator": "Championship fixed effects via i.year (LSDV), conventional covariance",
+    "fixed_effects": "year",
+    "white_status": "computed"
+  },
+  "model_2.3": {
+    "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+    "fixed_effects": "year",
+    "interaction": "ln(1+player1_matches_prev10) * ln(1+player2_matches_prev10)",
+    "white_status": "computed",
+    "revision": "without_joint_experience",
+    "joint_experience_included": false
+  },
+  "model_3.1": {
+    "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+    "fixed_effects": "year",
+    "revision": "sum_of_individual_logs_interactions",
+    "regressors_requested": [
+      "ln_player1_exp",
+      "ln_player2_exp",
+      "ln_exp_interaction",
+      "home",
+      "home_ln_sum",
+      "temperature_ln_sum",
+      "wind_ln_sum",
+      "temperature",
+      "wind_speed"
+    ],
+    "restrictions_imposed": [
+      "temperature_ln_player1 = temperature_ln_player2",
+      "wind_ln_player1 = wind_ln_player2",
+      "home_ln_player1 = home_ln_player2"
+    ],
+    "omitted_collinear": [
+      "temperature",
+      "wind_speed"
+    ],
+    "white_status": "computed"
+  }
+}
