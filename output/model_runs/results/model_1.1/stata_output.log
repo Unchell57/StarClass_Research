@@ -1,0 +1,168 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/stata_output.log
+  log type:  text
+ opened on:  27 Nov 2026, 19:13:48
+
+. cd "`project_root'"
+/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research
+
+. use "input/analysis.dta", clear
+
+. 
+. * model_1.1: Индивидуальный опыт без логарифмов
+. 
+. * Обычный МНК на основной выборке
+. regress result_ratio player1_matches_prev10 player2_matches_prev10 if sample_main == 1
+
+      Source |       SS           df       MS      Number of obs   =     1,299
+-------------+----------------------------------   F(2, 1296)      =    188.52
+       Model |   24.391235         2  12.1956175   Prob > F        =    0.0000
+    Residual |  83.8413561     1,296  .064692404   R-squared       =    0.2254
+-------------+----------------------------------   Adj R-squared   =    0.2242
+       Total |  108.232591     1,298  .083384123   Root MSE        =    .25435
+
+----------------------------------------------------------------------------------------
+          result_ratio | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-----------------------+----------------------------------------------------------------
+player1_matches_prev10 |  -.0304012   .0033898    -8.97   0.000    -.0370512   -.0237512
+player2_matches_prev10 |   -.039138    .003128   -12.51   0.000    -.0452744   -.0330016
+                 _cons |   .6328728   .0095982    65.94   0.000      .614043    .6517025
+----------------------------------------------------------------------------------------
+
+. estimates store model_1_1
+
+. estimates save "`results'/model.ster", replace
+(note: file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/model.ster not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/model.ster saved
+
+. 
+. * Рамсей RESET
+. estat ovtest
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of result_ratio
+
+H0: Model has no omitted variables
+
+F(3, 1293) =   9.09
+  Prob > F = 0.0000
+
+. 
+. * Уайт
+. estat imtest, white
+
+White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+    chi2(5) =  24.19
+Prob > chi2 = 0.0002
+
+Cameron & Trivedi's decomposition of IM-test
+
+--------------------------------------------------
+              Source |       chi2     df         p
+---------------------+----------------------------
+  Heteroskedasticity |      24.19      5    0.0002
+            Skewness |      69.49      2    0.0000
+            Kurtosis |      71.10      1    0.0000
+---------------------+----------------------------
+               Total |     164.79      8    0.0000
+--------------------------------------------------
+
+. 
+. * Остатки только для выборки регрессии
+. predict double residual if e(sample), residuals
+(105 missing values generated)
+
+. 
+. * Остатки по годам
+. twoway scatter residual year, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Год") ytitle("Остаток") ///
+>     title("`model': остатки по годам") ///
+>     name(residuals_year, replace)
+
+. graph export "`graphs'/residuals_year.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_year.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_year.png written in PNG format
+
+. 
+. * Остатки по переменной player1_matches_prev10
+. twoway scatter residual player1_matches_prev10, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Опыт игрока 1") ytitle("Остаток") ///
+>     title("Остатки: игрок 1") ///
+>     name(residuals_player1, replace)
+
+. graph export "`graphs'/residuals_player1.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_player1.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_player1.png written in PNG format
+
+. 
+. * Остатки по переменной player2_matches_prev10
+. twoway scatter residual player2_matches_prev10, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Опыт игрока 2") ytitle("Остаток") ///
+>     title("Остатки: игрок 2") ///
+>     name(residuals_player2, replace)
+
+. graph export "`graphs'/residuals_player2.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_player2.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_player2.png written in PNG format
+
+. 
+. * Общий график остатков по регрессорам
+. graph combine residuals_player1 residuals_player2, ///
+>     cols(2) ycommon xsize(10) ysize(5) ///
+>     name(residuals_experience, replace)
+
+. graph export "`graphs'/residuals_experience.png", replace width(2200)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_experience.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/graphs/model_1.1/residuals_experience.png written in PNG format
+
+. 
+. * Сохраняем таблицу коэффициентов основной модели
+. tempname handle
+
+. tempfile coefficients
+
+. postfile `handle' str40 term double coefficient se t p lower upper N r2 using `coefficients'
+
+. local terms : colnames e(b)
+
+. foreach term of local terms {
+  2.     local b = _b[`term']
+  3.     local se = _se[`term']
+  4.     local t = `b'/`se'
+  5.     local p = 2*ttail(e(df_r), abs(`t'))
+  6.     local c = invttail(e(df_r), .025)
+  7.     post `handle' ("`term'") (`b') (`se') (`t') (`p') ///
+>         (`b'-`c'*`se') (`b'+`c'*`se') (e(N)) (e(r2))
+  8. }
+
+. postclose `handle'
+
+. preserve
+
+.     use `coefficients', clear
+
+.     export delimited using "`results'/coefficients.csv", replace
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/coefficients.csv not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/coefficients.csv saved
+
+. restore
+
+. estimates restore model_1_1
+(results model_1_1 are active now)
+
+. log close
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_runs/results/model_1.1/stata_output.log
+  log type:  text
+ closed on:  27 Nov 2026, 19:13:51
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
