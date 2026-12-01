@@ -1,0 +1,25 @@
+{
+  "model": "model_2.3",
+  "revision": "without_joint_experience",
+  "N": 1299.0,
+  "championships": 18,
+  "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+  "regressors": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction"
+  ],
+  "interaction": "ln(1+player1_matches_prev10) * ln(1+player2_matches_prev10)",
+  "r2_overall": 0.247906928582,
+  "r2_within": 0.247871735007,
+  "residual_df": 1278.0,
+  "reset_F": 1.734292157516,
+  "reset_df": 3.0,
+  "reset_df_r": 1275.0,
+  "reset_p": 0.158108380625,
+  "white_return_code": 0.0,
+  "white_chi2": 89.345326886538,
+  "white_df": 76.0,
+  "white_p": 0.140463412356,
+  "white_status": "computed"
+}

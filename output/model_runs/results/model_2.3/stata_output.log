@@ -1,0 +1,282 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/results/model_2.3/stata_output.log
+  log type:  text
+ opened on:  27 Nov 2026, 20:09:22
+
+. cd "`project_root'"
+/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research
+
+. use "input/analysis.dta", clear
+
+. 
+. * model_2.3: Личный опыт и его взаимодействие, FE чемпионатов; без совместного опыта
+. generate double ln_player1_exp = ln(1 + player1_matches_prev10)
+
+. generate double ln_player2_exp = ln(1 + player2_matches_prev10)
+
+. generate double ln_exp_interaction = ln_player1_exp * ln_player2_exp
+
+. 
+. * FE по чемпионатам через индикаторы годов (LSDV)
+. * Эта параметризация эквивалентна within-оценке коэффициентов опыта
+. regress result_ratio ln_player1_exp ln_player2_exp ln_exp_interaction i.year if sample_main == 1
+
+      Source |       SS           df       MS      Number of obs   =     1,299
+-------------+----------------------------------   F(20, 1278)     =     21.06
+       Model |  26.8316092        20  1.34158046   Prob > F        =    0.0000
+    Residual |  81.4009818     1,278  .063694039   R-squared       =    0.2479
+-------------+----------------------------------   Adj R-squared   =    0.2361
+       Total |  108.232591     1,298  .083384123   Root MSE        =    .25238
+
+------------------------------------------------------------------------------------
+      result_ratio | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------------+----------------------------------------------------------------
+    ln_player1_exp |  -.1216154    .015402    -7.90   0.000    -.1518313   -.0913994
+    ln_player2_exp |  -.1496607     .01412   -10.60   0.000    -.1773617   -.1219597
+ln_exp_interaction |   .0246732    .012589     1.96   0.050    -.0000242    .0493707
+                   |
+              year |
+             2003  |   .0190275   .0372577     0.51   0.610    -.0540654    .0921204
+             2004  |   .0436783   .0353328     1.24   0.217    -.0256384     .112995
+             2005  |   .0420847   .0430082     0.98   0.328    -.0422898    .1264592
+             2006  |   .0411144   .0398701     1.03   0.303    -.0371036    .1193324
+             2007  |   .0827945   .0407657     2.03   0.042     .0028195    .1627695
+             2008  |   .0740569   .0353038     2.10   0.036      .004797    .1433167
+             2009  |   .0240798   .0368914     0.65   0.514    -.0482945    .0964541
+             2010  |   .0628128   .0387394     1.62   0.105     -.013187    .1388126
+             2011  |    .126837   .0470056     2.70   0.007     .0346203    .2190537
+             2012  |   .0832766   .0390086     2.13   0.033     .0067487    .1598045
+             2013  |  -.0063151   .0397998    -0.16   0.874    -.0843953    .0717651
+             2014  |   .0243994   .0368125     0.66   0.508    -.0478202    .0966189
+             2015  |   .0661885   .0484555     1.37   0.172    -.0288725    .1612496
+             2016  |   .0595305    .038871     1.53   0.126    -.0167276    .1357885
+             2017  |   .0248698    .039154     0.64   0.525    -.0519433    .1016829
+             2018  |   .0337781     .04103     0.82   0.411    -.0467154    .1142715
+             2019  |   .0716257   .0405215     1.77   0.077    -.0078704    .1511218
+                   |
+             _cons |   .6419591   .0263119    24.40   0.000     .5903398    .6935784
+------------------------------------------------------------------------------------
+
+. estimates store model_2_3
+
+. estimates save "`results'/model.ster", replace
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/results/model_2.3/model.ster saved
+
+. 
+. * Рамсей RESET для полной модели, включая индикаторы чемпионатов
+. estat ovtest
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of result_ratio
+
+H0: Model has no omitted variables
+
+F(3, 1275) =   1.73
+  Prob > F = 0.1581
+
+. scalar reset_F = r(F)
+
+. scalar reset_df = r(df)
+
+. scalar reset_df_r = r(df_r)
+
+. scalar reset_p = r(p)
+
+. 
+. * Та же команда Уайта; фиксируем доступность проверки для FE
+. capture noisily estat imtest, white
+
+White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+   chi2(76) =  89.35
+Prob > chi2 = 0.1405
+
+Cameron & Trivedi's decomposition of IM-test
+
+--------------------------------------------------
+              Source |       chi2     df         p
+---------------------+----------------------------
+  Heteroskedasticity |      89.35     76    0.1405
+            Skewness |     120.72     20    0.0000
+            Kurtosis |      52.16      1    0.0000
+---------------------+----------------------------
+               Total |     262.23     97    0.0000
+--------------------------------------------------
+
+. local white_rc = _rc
+
+. if `white_rc' != 0 {
+.     display as text "WHITE_TEST_NOT_COMPUTED: return code = `white_rc'"
+. }
+
+. else {
+.     scalar white_chi2 = r(chi2)
+.     scalar white_df = r(df)
+.     scalar white_p = r(p)
+. }
+
+. 
+. * Остатки только для выборки регрессии
+. predict double residual if e(sample), residuals
+(105 missing values generated)
+
+. 
+. * Within R2 отдельно от общего R2, включающего индикаторы чемпионатов
+. egen double championship_mean_y = mean(result_ratio) if e(sample), by(year)
+(105 missing values generated)
+
+. generate double within_y_sq = (result_ratio - championship_mean_y)^2 if e(sample)
+(105 missing values generated)
+
+. quietly summarize within_y_sq if e(sample), meanonly
+
+. scalar r2_within = 1 - e(rss)/r(sum)
+
+. display as text "WITHIN_R2 = " as result %12.8f r2_within
+WITHIN_R2 =   0.24787174
+
+. display as text "RESIDUAL_DF = " as result e(df_r)
+RESIDUAL_DF = 1278
+
+. display as text "RESET_P = " as result %12.8f reset_p
+RESET_P =   0.15810838
+
+. display as text "WHITE_RETURN_CODE = " as result `white_rc'
+WHITE_RETURN_CODE = 0
+
+. 
+. tempname diagnostic_file
+
+. file open `diagnostic_file' using "`results'/diagnostics.csv", write text replace
+
+. file write `diagnostic_file' "metric,value" _n
+
+. file write `diagnostic_file' "N," (e(N)) _n
+
+. file write `diagnostic_file' "r2_overall," %16.12f (e(r2)) _n
+
+. file write `diagnostic_file' "r2_within," %16.12f (r2_within) _n
+
+. file write `diagnostic_file' "residual_df," (e(df_r)) _n
+
+. file write `diagnostic_file' "reset_F," %16.12f (reset_F) _n
+
+. file write `diagnostic_file' "reset_df," (reset_df) _n
+
+. file write `diagnostic_file' "reset_df_r," (reset_df_r) _n
+
+. file write `diagnostic_file' "reset_p," %16.12f (reset_p) _n
+
+. file write `diagnostic_file' "white_return_code,`white_rc'" _n
+
+. if `white_rc' == 0 {
+.     file write `diagnostic_file' "white_chi2," %16.12f (white_chi2) _n
+.     file write `diagnostic_file' "white_df," (white_df) _n
+.     file write `diagnostic_file' "white_p," %16.12f (white_p) _n
+. }
+
+. file close `diagnostic_file' 
+
+. 
+. * Остатки по годам
+. twoway scatter residual year, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Год") ytitle("Остаток") ///
+>     title("`model': остатки по годам") ///
+>     name(residuals_year, replace)
+
+. graph export "`graphs'/residuals_year.png", replace width(1800)
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/graphs/model_2.3/residuals_year.png saved as PNG format
+
+. 
+. * Остатки по переменной ln_player1_exp
+. twoway scatter residual ln_player1_exp, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт игрока 1)") ytitle("Остаток") ///
+>     title("Остатки: игрок 1") ///
+>     name(residuals_player1, replace)
+
+. graph export "`graphs'/residuals_player1.png", replace width(1800)
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/graphs/model_2.3/residuals_player1.png saved as PNG format
+
+. 
+. * Остатки по переменной ln_player2_exp
+. twoway scatter residual ln_player2_exp, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт игрока 2)") ytitle("Остаток") ///
+>     title("Остатки: игрок 2") ///
+>     name(residuals_player2, replace)
+
+. graph export "`graphs'/residuals_player2.png", replace width(1800)
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/graphs/model_2.3/residuals_player2.png saved as PNG format
+
+. 
+. * Остатки по взаимодействию логарифмов личного опыта
+. twoway scatter residual ln_exp_interaction, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт 1) × ln(1 + опыт 2)") ytitle("Остаток") ///
+>     title("Остатки: взаимодействие опытов") ///
+>     name(residuals_interaction, replace)
+
+. graph export "`graphs'/residuals_interaction.png", replace width(1800)
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/graphs/model_2.3/residuals_interaction.png saved as PNG
+    format
+
+. 
+. * Общий график остатков по регрессорам
+. graph combine residuals_player1 residuals_player2 residuals_interaction, ///
+>     cols(3) ycommon xsize(15) ysize(5) ///
+>     name(residuals_experience, replace)
+
+. graph export "`graphs'/residuals_experience.png", replace width(3300)
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/graphs/model_2.3/residuals_experience.png saved as PNG
+    format
+
+. 
+. * Сохраняем таблицу коэффициентов основной модели
+. tempname handle
+
+. tempfile coefficients
+
+. postfile `handle' str40 term double coefficient se t p lower upper N r2 using `coefficients'
+
+. * В таблицу включаем регрессоры опыта и константу; все эффекты чемпионатов есть в model.ster
+. local terms "ln_player1_exp ln_player2_exp ln_exp_interaction _cons"
+
+. foreach term of local terms {
+  2.     local b = _b[`term']
+  3.     local se = _se[`term']
+  4.     local t = `b'/`se'
+  5.     local p = 2*ttail(e(df_r), abs(`t'))
+  6.     local c = invttail(e(df_r), .025)
+  7.     post `handle' ("`term'") (`b') (`se') (`t') (`p') ///
+>         (`b'-`c'*`se') (`b'+`c'*`se') (e(N)) (e(r2))
+  8. }
+
+. postclose `handle'
+
+. preserve
+
+.     use `coefficients', clear
+
+.     export delimited using "`results'/coefficients.csv", replace
+file /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/results/model_2.3/coefficients.csv saved
+
+. restore
+
+. estimates restore model_2_3
+(results model_2_3 are active now)
+
+. log close
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/output/model_runs/results/model_2.3/stata_output.log
+  log type:  text
+ closed on:  27 Nov 2026, 20:09:26
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
