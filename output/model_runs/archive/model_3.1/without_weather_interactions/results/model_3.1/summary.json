@@ -1,0 +1,42 @@
+{
+  "model": "model_3.1",
+  "base_model": "model_2.3 without joint experience",
+  "N": 1299.0,
+  "championships": 18,
+  "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+  "regressors_requested": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_player1",
+    "home_ln_player2",
+    "temperature",
+    "wind_speed"
+  ],
+  "regressors_identified": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_player1",
+    "home_ln_player2"
+  ],
+  "omitted_collinear": [
+    "temperature",
+    "wind_speed"
+  ],
+  "omission_reason": "Weather is constant within each championship and fully absorbed by i.year",
+  "r2_overall": 0.254811998395,
+  "r2_within": 0.254777127937,
+  "residual_df": 1275.0,
+  "reset_F": 1.677156667496,
+  "reset_df": 3.0,
+  "reset_df_r": 1272.0,
+  "reset_p": 0.17008314681,
+  "white_return_code": 0.0,
+  "white_chi2": 162.612996922094,
+  "white_df": 133.0,
+  "white_p": 0.041255769493,
+  "white_status": "computed"
+}
