@@ -1,0 +1,4 @@
+group,null_hypothesis,F,df_num,df_den,p,N
+temperature,temperature_ln_player1 = temperature_ln_player2 = 0,.8910883550001689,2,1271,.41046518,1299
+wind_speed,wind_ln_player1 = wind_ln_player2 = 0,.1391922787463877,2,1271,.87007397,1299
+home,home_ln_player1 = home_ln_player2 = 0,2.256797153844408,2,1271,.10510458,1299

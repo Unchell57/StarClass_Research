@@ -1,0 +1,91 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_joint_tests/joint_tests.log
+  log type:  text
+ opened on:  27 Nov 2026, 20:26:11
+
+. 
+. * Загружаем текущую model_3.1 с ее исходной ковариационной матрицей.
+. * Новая регрессия или другой способ расчета ошибок не используются.
+. estimates use "`storage_root'/results/model_3.1/model.ster"
+
+. 
+. tempname handle
+
+. tempfile tests
+
+. postfile `handle' str20 group str100 null_hypothesis double F df_num df_den p N using `tests'
+
+. 
+. * Проверка 1: оба взаимодействия температуры с опытом равны нулю.
+. test (_b[temperature_ln_player1] = 0) (_b[temperature_ln_player2] = 0)
+
+ ( 1)  temperature_ln_player1 = 0
+ ( 2)  temperature_ln_player2 = 0
+
+       F(  2,  1271) =    0.89
+            Prob > F =    0.4105
+
+. post `handle' ("temperature") ("temperature_ln_player1 = temperature_ln_player2 = 0") ///
+>     (r(F)) (r(df)) (r(df_r)) (r(p)) (e(N))
+
+. 
+. * Проверка 2: оба взаимодействия ветра с опытом равны нулю.
+. test (_b[wind_ln_player1] = 0) (_b[wind_ln_player2] = 0)
+
+ ( 1)  wind_ln_player1 = 0
+ ( 2)  wind_ln_player2 = 0
+
+       F(  2,  1271) =    0.14
+            Prob > F =    0.8701
+
+. post `handle' ("wind_speed") ("wind_ln_player1 = wind_ln_player2 = 0") ///
+>     (r(F)) (r(df)) (r(df_r)) (r(p)) (e(N))
+
+. 
+. * Проверка 3: оба взаимодействия home с опытом равны нулю.
+. * Основной коэффициент home в эту гипотезу не входит.
+. test (_b[home_ln_player1] = 0) (_b[home_ln_player2] = 0)
+
+ ( 1)  home_ln_player1 = 0
+ ( 2)  home_ln_player2 = 0
+
+       F(  2,  1271) =    2.26
+            Prob > F =    0.1051
+
+. post `handle' ("home") ("home_ln_player1 = home_ln_player2 = 0") ///
+>     (r(F)) (r(df)) (r(df_r)) (r(p)) (e(N))
+
+. 
+. postclose `handle'
+
+. preserve
+
+.     use `tests', clear
+
+.     format F %12.8f
+
+.     format p %12.8f
+
+.     list, noobs abbreviate(100)
+
+  +----------------------------------------------------------------------------------------------------------------------+
+  |       group                                       null_hypothesis            F   df_num   df_den            p      N |
+  |----------------------------------------------------------------------------------------------------------------------|
+  | temperature   temperature_ln_player1 = temperature_ln_player2 = 0   0.89108836        2     1271   0.41046518   1299 |
+  |  wind_speed                 wind_ln_player1 = wind_ln_player2 = 0   0.13919228        2     1271   0.87007397   1299 |
+  |        home                 home_ln_player1 = home_ln_player2 = 0   2.25679715        2     1271   0.10510458   1299 |
+  +----------------------------------------------------------------------------------------------------------------------+
+
+.     export delimited using "`output_dir'/joint_tests.csv", replace
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_joint_tests/joint_tests.csv not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_joint_tests/joint_tests.csv saved
+
+. restore
+
+. log close
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_joint_tests/joint_tests.log
+  log type:  text
+ closed on:  27 Nov 2026, 20:26:12
+----------------------------------------------------------------------------------------------------------------------------------------------------------------

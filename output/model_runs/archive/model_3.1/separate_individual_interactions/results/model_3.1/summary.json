@@ -1,0 +1,79 @@
+{
+  "model": "model_3.1",
+  "revision": "weather_by_individual_log_experience_interactions",
+  "N": 1299.0,
+  "championships": 18,
+  "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+  "regressors_requested": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_player1",
+    "home_ln_player2",
+    "temperature_ln_player1",
+    "temperature_ln_player2",
+    "wind_ln_player1",
+    "wind_ln_player2",
+    "temperature",
+    "wind_speed"
+  ],
+  "regressors_identified": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_player1",
+    "home_ln_player2",
+    "temperature_ln_player1",
+    "temperature_ln_player2",
+    "wind_ln_player1",
+    "wind_ln_player2"
+  ],
+  "omitted_collinear": [
+    "temperature",
+    "wind_speed"
+  ],
+  "r2_overall": 0.255912546667,
+  "r2_within": 0.255877727709,
+  "residual_df": 1271.0,
+  "reset_F": 1.829153208896,
+  "reset_df": 3.0,
+  "reset_df_r": 1268.0,
+  "reset_p": 0.139973824587,
+  "white_return_code": 0.0,
+  "white_chi2": 179.597593314728,
+  "white_df": 153.0,
+  "white_p": 0.069709895063,
+  "white_status": "computed",
+  "joint_tests": [
+    {
+      "group": "temperature",
+      "null_hypothesis": "temperature_ln_player1 = temperature_ln_player2 = 0",
+      "F": 0.8910883550001689,
+      "df_num": 2,
+      "df_den": 1271,
+      "p": 0.41046518,
+      "N": 1299
+    },
+    {
+      "group": "wind_speed",
+      "null_hypothesis": "wind_ln_player1 = wind_ln_player2 = 0",
+      "F": 0.1391922787463877,
+      "df_num": 2,
+      "df_den": 1271,
+      "p": 0.87007397,
+      "N": 1299
+    },
+    {
+      "group": "home",
+      "null_hypothesis": "home_ln_player1 = home_ln_player2 = 0",
+      "F": 2.256797153844408,
+      "df_num": 2,
+      "df_den": 1271,
+      "p": 0.10510458,
+      "N": 1299
+    }
+  ],
+  "joint_tests_model_ster_sha256": "9f0e67192ca9349e486bd621a157a37ec555cab433f78e07603d19dd7073bf62"
+}
