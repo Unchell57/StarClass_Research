@@ -1,6 +1,6 @@
 # Итоги эконометрических моделей StarClass
 
-Код, сохранённые модели Stata, полные выводы, таблицы и графики доступны в [архиве model_runs.zip](model_runs.zip) (189 файлов). В архиве сохранена структура папки `model_runs/`; саммари внутри архива содержит прямые относительные ссылки на все файлы. В этой опубликованной версии ссылки на отдельные файлы ведут к архиву.
+Код, результаты, графики и архивные версии опубликованы отдельными файлами в [папке model_runs](model_runs/), с сохранением исходной структуры.
 
 Дата фиксации: **27 ноября 2026 года**. Сначала приведены текущие версии семи именованных моделей, затем четыре архивные редакции. Последняя принятая спецификация — **model_3.1 с HC1 и без погодных переменных**.
 
@@ -24,7 +24,7 @@ RESET во всех приведённых запусках — **классич
 
 Проверки: **RESET** F(3, 1293) = 9,0900, p < 0,0001 — H₀ отвергается; **Уайт** χ²(5) = 24,1900, p = 0,0002 — H₀ отвергается. Разложение **IM Камерона—Триведи**: гетероскедастичность: χ²(5) = 24,19, p = 0,0002, H₀ отвергается; асимметрия: χ²(2) = 69,49, p < 0,0001, H₀ отвергается; эксцесс: χ²(1) = 71,10, p < 0,0001, H₀ отвергается; суммарный IM: χ²(8) = 164,79, p < 0,0001, H₀ отвергается.
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_1.1/coefficients_all.csv), [статистики модели](model_runs/results/model_1.1/fit_statistics.csv), [вывод Stata](model_runs/results/model_1.1/stata_output.log), [сохранённая модель](model_runs/results/model_1.1/model.ster).
 
 ### model_1.2
 
@@ -36,7 +36,7 @@ RESET во всех приведённых запусках — **классич
 
 Проверки: **RESET** F(3, 1293) = 0,5100, p = 0,6753 — H₀ не отвергается; **Уайт** χ²(5) = 20,4000, p = 0,0010 — H₀ отвергается. Разложение **IM Камерона—Триведи**: гетероскедастичность: χ²(5) = 20,40, p = 0,0010, H₀ отвергается; асимметрия: χ²(2) = 107,68, p < 0,0001, H₀ отвергается; эксцесс: χ²(1) = 55,84, p < 0,0001, H₀ отвергается; суммарный IM: χ²(8) = 183,93, p < 0,0001, H₀ отвергается.
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_1.2/coefficients_all.csv), [статистики модели](model_runs/results/model_1.2/fit_statistics.csv), [вывод Stata](model_runs/results/model_1.2/stata_output.log), [сохранённая модель](model_runs/results/model_1.2/model.ster).
 
 ### model_1.3
 
@@ -48,7 +48,7 @@ RESET во всех приведённых запусках — **классич
 
 Проверки: **RESET** F(3, 1292) = 0,7600, p = 0,5165 — H₀ не отвергается; **Уайт** χ²(9) = 30,4500, p = 0,0004 — H₀ отвергается. Разложение **IM Камерона—Триведи**: гетероскедастичность: χ²(9) = 30,45, p = 0,0004, H₀ отвергается; асимметрия: χ²(3) = 105,99, p < 0,0001, H₀ отвергается; эксцесс: χ²(1) = 54,68, p < 0,0001, H₀ отвергается; суммарный IM: χ²(13) = 191,12, p < 0,0001, H₀ отвергается.
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_1.3/coefficients_all.csv), [статистики модели](model_runs/results/model_1.3/fit_statistics.csv), [вывод Stata](model_runs/results/model_1.3/stata_output.log), [сохранённая модель](model_runs/results/model_1.3/model.ster).
 
 ### model_2.1
 
@@ -64,7 +64,7 @@ RESET во всех приведённых запусках — **классич
 
 В FE по парам 751 состав представлен одной строкой и не даёт внутрипарной вариации; повторно наблюдаются 194 пары (548 выступлений). Общий R² включает эффекты пар и не сопоставим с within R² других группировок.
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_2.1/coefficients_all.csv), [статистики модели](model_runs/results/model_2.1/fit_statistics.csv), [вывод Stata](model_runs/results/model_2.1/stata_output.log), [сохранённая модель](model_runs/results/model_2.1/model.ster).
 
 ### model_2.2
 
@@ -78,7 +78,7 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-4).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_2.2/coefficients_all.csv), [статистики модели](model_runs/results/model_2.2/fit_statistics.csv), [вывод Stata](model_runs/results/model_2.2/stata_output.log), [сохранённая модель](model_runs/results/model_2.2/model.ster).
 
 ### model_2.3
 
@@ -92,7 +92,7 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-5).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_2.3/coefficients_all.csv), [статистики модели](model_runs/results/model_2.3/fit_statistics.csv), [вывод Stata](model_runs/results/model_2.3/stata_output.log), [сохранённая модель](model_runs/results/model_2.3/model.ster).
 
 ### model_3.1
 
@@ -108,7 +108,7 @@ RESET во всех приведённых запусках — **классич
 
 Взаимодействие `home × (L1 + L2)` значимо при HC1. Коэффициент `home` относится к нулевому опыту обоих игроков; условная разница дома/в гостях равна `0,0789067 − 0,0262933 × (L1 + L2)`. Робастные SE учитывают гетероскедастичность, но не устраняют её; они также не являются кластерными. Отдельные коэффициенты L1/L2 относятся к выездному чемпионату и нулевому опыту другого игрока.
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/results/model_3.1/coefficients_all.csv), [статистики модели](model_runs/results/model_3.1/fit_statistics.csv), [вывод Stata](model_runs/results/model_3.1/stata_output.log), [сохранённая модель](model_runs/results/model_3.1/model.ster).
 
 ## Архивные редакции
 
@@ -126,7 +126,7 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-7).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/archive/model_2.3/with_joint_experience/results/model_2.3/coefficients_all.csv), [статистики модели](model_runs/archive/model_2.3/with_joint_experience/results/model_2.3/fit_statistics.csv), [вывод Stata](model_runs/archive/model_2.3/with_joint_experience/results/model_2.3/stata_output.log), [сохранённая модель](model_runs/archive/model_2.3/with_joint_experience/results/model_2.3/model.ster).
 
 ### model_3.1 — архив `without_weather_interactions`
 
@@ -140,7 +140,7 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-10).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/archive/model_3.1/without_weather_interactions/results/model_3.1/coefficients_all.csv), [статистики модели](model_runs/archive/model_3.1/without_weather_interactions/results/model_3.1/fit_statistics.csv), [вывод Stata](model_runs/archive/model_3.1/without_weather_interactions/results/model_3.1/stata_output.log), [сохранённая модель](model_runs/archive/model_3.1/without_weather_interactions/results/model_3.1/model.ster).
 
 ### model_3.1 — архив `separate_individual_interactions`
 
@@ -156,7 +156,7 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-8).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/archive/model_3.1/separate_individual_interactions/results/model_3.1/coefficients_all.csv), [статистики модели](model_runs/archive/model_3.1/separate_individual_interactions/results/model_3.1/fit_statistics.csv), [вывод Stata](model_runs/archive/model_3.1/separate_individual_interactions/results/model_3.1/stata_output.log), [сохранённая модель](model_runs/archive/model_3.1/separate_individual_interactions/results/model_3.1/model.ster).
 
 ### model_3.1 — архив `sum_interactions_classical`
 
@@ -170,13 +170,13 @@ RESET во всех приведённых запусках — **классич
 
 Все 18 коэффициентов/базовых категорий FE приведены в [приложении](#fe-9).
 
-Файлы: [коэффициенты, включая FE](model_runs.zip), [статистики модели](model_runs.zip), [вывод Stata](model_runs.zip), [сохранённая модель](model_runs.zip).
+Файлы: [коэффициенты, включая FE](model_runs/archive/model_3.1/sum_interactions_classical/results/model_3.1/coefficients_all.csv), [статистики модели](model_runs/archive/model_3.1/sum_interactions_classical/results/model_3.1/fit_statistics.csv), [вывод Stata](model_runs/archive/model_3.1/sum_interactions_classical/results/model_3.1/stata_output.log), [сохранённая модель](model_runs/archive/model_3.1/sum_interactions_classical/results/model_3.1/model.ster).
 
 ### Дополнительная регрессия по одной паре из исходного пользовательского лога
 
 Отдельная пара `556_2082`, 2005–2012 годы, **N = 8**: коэффициент исходного опыта игрока 1 = **−0,0872874** (SE = 0,0727238; p = 0,284 — незначим); игрока 2 = **+0,0678968** (SE = 0,0602994; p = 0,311 — незначим); константа = **0,1606168** (SE = 0,0804318; p = 0,102 — незначим). R² = **0,2487**; скорректированный R² = **−0,0518**; общий F(2, 5) = **0,83**, p = **0,4893**. **Бройш—Годфри**, лаг 1: F(1, 4) = **0,028**, p = **0,8760**, H₀ отсутствия серийной корреляции не отвергается. В том же запуске построена ACF, но её численные значения в логе отсутствуют. Эта проверка относится только к восьми наблюдениям одной пары, не ко всей панели. Новая регрессия для этого саммари не запускалась.
 
-Источник: [исходный пользовательский лог](model_runs.zip).
+Источник: [исходный пользовательский лог](model_runs/archive/initial_user_run/stata_output.log).
 
 <a id="fixed-effects"></a>
 
