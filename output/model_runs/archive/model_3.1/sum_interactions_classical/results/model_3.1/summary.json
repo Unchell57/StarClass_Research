@@ -1,0 +1,50 @@
+{
+  "model": "model_3.1",
+  "revision": "sum_of_individual_logs_interactions",
+  "N": 1299.0,
+  "championships": 18,
+  "estimator": "OLS with championship fixed effects via i.year; conventional covariance",
+  "regressors_requested": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_sum",
+    "temperature_ln_sum",
+    "wind_ln_sum",
+    "temperature",
+    "wind_speed"
+  ],
+  "regressors_identified": [
+    "ln_player1_exp",
+    "ln_player2_exp",
+    "ln_exp_interaction",
+    "home",
+    "home_ln_sum",
+    "temperature_ln_sum",
+    "wind_ln_sum"
+  ],
+  "omitted_collinear": [
+    "temperature",
+    "wind_speed"
+  ],
+  "restrictions_imposed": [
+    "temperature_ln_player1 = temperature_ln_player2",
+    "wind_ln_player1 = wind_ln_player2",
+    "home_ln_player1 = home_ln_player2"
+  ],
+  "previous_separate_interactions_residual_df": 1271,
+  "coefficients_removed": 3,
+  "r2_overall": 0.25520103982,
+  "r2_within": 0.255166187567,
+  "residual_df": 1274.0,
+  "reset_F": 1.744153019076,
+  "reset_df": 3.0,
+  "reset_df_r": 1271.0,
+  "reset_p": 0.156125972598,
+  "white_return_code": 0.0,
+  "white_chi2": 153.869542064023,
+  "white_df": 128.0,
+  "white_p": 0.05935400212,
+  "white_status": "computed"
+}
