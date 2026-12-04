@@ -1,8 +1,8 @@
-﻿model,N,r2,reset_F_display,reset_p_display,white_chi2_display,white_p_display,r2_within,white_status,covariance,reset_test_type
-model_1.1,1299,0.22535942,9.09,<0.0001,24.19,0.0002,,computed,conventional,classical
-model_1.2,1299,0.23494197,0.51,0.6753,20.4,0.0010,,computed,conventional,classical
-model_1.3,1299,0.23644789,0.76,0.5165,30.45,0.0004,,computed,conventional,classical
-model_2.1,1299,0.92261743497,1.89,0.1311,,,0.00736977424,not_computed_rc900,conventional,classical
-model_2.2,1299,0.246990059836,0.56,0.6410,107.94,0.0115,0.246954823357,computed,conventional,classical
-model_2.3,1299,0.247906928582,1.73,0.1581,89.35,0.1405,0.247871735007,computed,conventional,classical
-model_3.1,1299,0.254662385336,1.59,0.1898,145.07,0.0402,0.254627507877,computed,HC1_robust,classical
+model,status,N,r2,covariance,reset_test_type,reset_F,reset_df,reset_df_r,reset_p,white_return_code,white_chi2,white_df,white_p
+model_1.1,active,1299,.22535942,conventional,classical,9.09,3,1293,0.0,0,24.19,5,0.0002
+model_1.2,active,1299,.23494197,conventional,classical,0.51,3,1293,0.6753,0,20.4,5,0.001
+model_1.3,active,1299,.23644789,conventional,classical,0.76,3,1292,0.5165,0,30.45,9,0.0004
+model_1.4,active,1299,.23644789,HC3,HC3 Wald/F RESET,1.15705122827482,3.0,1292.0,0.324957191154231,0.0,30.4480984227247,9.0,0.000367962751007368
+model_2.2,active,1299,.24699005,conventional,classical,0.560658145045,3.0,1275.0,0.641049023751,0.0,107.937037804299,77.0,0.011522024989
+model_2.2.1,active,1299,.24699005,HC3,HC3 Wald/F RESET,1.19320468903879,3.0,1275.0,0.311038183058199,0.0,107.937037804299,77.0,0.0115220249894599
+model_2.3,active,1299,.24790692,conventional,classical,1.734292157516,3.0,1275.0,0.158108380625,0.0,89.345326886538,76.0,0.140463412356

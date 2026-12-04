@@ -1,5 +1,5 @@
 {
-  "recorded_date": "2026-11-27",
+  "recorded_date": "2026-12-04",
   "dataset": "/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research/input/analysis.dta",
   "dataset_sha256": "c7f2857912701534dbb91e1dd7d334c9ef56845a7ab44b8ad9b11940d2901e71",
   "sample": "sample_main == 1",
@@ -7,22 +7,16 @@
     "model_1.1",
     "model_1.2",
     "model_1.3",
-    "model_2.1",
+    "model_1.4",
     "model_2.2",
-    "model_2.3",
-    "model_3.1"
+    "model_2.2.1",
+    "model_2.3"
   ],
   "estimator": "OLS with intercept; see model-specific covariance",
   "diagnostics": [
     "Ramsey RESET",
     "White"
   ],
-  "model_2.1": {
-    "estimator": "Team fixed effects via explicit team indicators (LSDV), conventional covariance",
-    "fixed_effects": "pair_numeric",
-    "white_status": "not_computed",
-    "white_return_code": 900
-  },
   "model_2.2": {
     "estimator": "Championship fixed effects via i.year (LSDV), conventional covariance",
     "fixed_effects": "year",
@@ -36,19 +30,18 @@
     "revision": "without_joint_experience",
     "joint_experience_included": false
   },
-  "model_3.1": {
-    "estimator": "OLS with championship fixed effects via i.year",
-    "covariance": "HC1_robust",
-    "fixed_effects": "year",
-    "revision": "robust_HC1_without_weather",
-    "regressors": [
-      "ln_player1_exp",
-      "ln_player2_exp",
-      "ln_exp_interaction",
-      "home",
-      "home_ln_sum"
-    ],
-    "reset_test_type": "classical estat ovtest; not a robust RESET",
-    "white_status": "computed"
-  }
+  "model_1.4": {
+    "baseline": "model_1.3",
+    "covariance": "HC3",
+    "reset_test_type": "HC3 Wald/F RESET",
+    "fixed_effects": null
+  },
+  "model_2.2.1": {
+    "baseline": "model_2.2",
+    "covariance": "HC3",
+    "reset_test_type": "HC3 Wald/F RESET",
+    "fixed_effects": "year"
+  },
+  "default_view": "active_only",
+  "robust_covariance_default": "HC3"
 }
