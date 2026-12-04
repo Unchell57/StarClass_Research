@@ -1,0 +1,13 @@
+metric,value
+N,1299
+r2_overall,  0.254662385336
+r2_within,  0.254627507877
+residual_df,1276
+reset_F,  1.590682184016
+reset_df,3
+reset_df_r,1273
+reset_p,  0.189836710689
+white_return_code,0
+white_chi2,145.066930181619
+white_df,117
+white_p,  0.040189091940

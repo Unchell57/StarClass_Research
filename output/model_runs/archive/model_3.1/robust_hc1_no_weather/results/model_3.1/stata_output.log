@@ -1,0 +1,327 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/stata_output.log
+  log type:  text
+ opened on:  27 Nov 2026, 20:35:16
+
+. cd "`project_root'"
+/Users/akhuseiinov/Documents/Codex/2026-11-27/x20/outputs/StarClass_Research
+
+. use "input/analysis.dta", clear
+
+. 
+. * model_3.1: личный опыт, его взаимодействие и home; робастные SE HC1
+. generate double ln_player1_exp = ln(1 + player1_matches_prev10)
+
+. generate double ln_player2_exp = ln(1 + player2_matches_prev10)
+
+. generate double ln_exp_interaction = ln_player1_exp * ln_player2_exp
+
+. generate double ln_exp_sum = ln_player1_exp + ln_player2_exp
+
+. generate double home_ln_sum = home * ln_exp_sum
+(105 missing values generated)
+
+. 
+. * FE чемпионатов и робастные стандартные ошибки; без кластеризации
+. regress result_ratio ln_player1_exp ln_player2_exp ln_exp_interaction ///
+>     home home_ln_sum i.year if sample_main == 1, vce(robust)
+
+Linear regression                               Number of obs     =      1,299
+                                                F(22, 1276)       =      25.03
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2547
+                                                Root MSE          =     .25144
+
+------------------------------------------------------------------------------------
+                   |               Robust
+      result_ratio | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------------+----------------------------------------------------------------
+    ln_player1_exp |  -.1061584   .0165498    -6.41   0.000    -.1386261   -.0736906
+    ln_player2_exp |  -.1339863   .0146315    -9.16   0.000    -.1626906   -.1052819
+ln_exp_interaction |   .0177293   .0118317     1.50   0.134    -.0054825    .0409411
+              home |   .0789067   .0224044     3.52   0.000     .0349532    .1228601
+       home_ln_sum |  -.0262933    .012988    -2.02   0.043    -.0517735   -.0008131
+                   |
+              year |
+             2003  |   .0385267   .0399003     0.97   0.334    -.0397506     .116804
+             2004  |   .0510596   .0359346     1.42   0.156    -.0194379    .1215571
+             2005  |   .0447425    .040232     1.11   0.266    -.0341857    .1236707
+             2006  |   .0452433   .0408399     1.11   0.268    -.0348774     .125364
+             2007  |   .0985549   .0423004     2.33   0.020     .0155689     .181541
+             2008  |   .0802217   .0360293     2.23   0.026     .0095386    .1509048
+             2009  |    .031154   .0371011     0.84   0.401    -.0416319    .1039399
+             2010  |   .0642187   .0385654     1.67   0.096    -.0114398    .1398772
+             2011  |   .1384325   .0507652     2.73   0.006     .0388401    .2380248
+             2012  |   .0970575   .0374596     2.59   0.010     .0235684    .1705467
+             2013  |  -.0204986   .0409409    -0.50   0.617    -.1008174    .0598203
+             2014  |   .0317002   .0346806     0.91   0.361    -.0363372    .0997375
+             2015  |   .0608378   .0505614     1.20   0.229    -.0383548    .1600304
+             2016  |   .0618455   .0381853     1.62   0.106    -.0130674    .1367584
+             2017  |    .035073   .0374809     0.94   0.350     -.038458     .108604
+             2018  |   .0210046   .0386468     0.54   0.587    -.0548137    .0968229
+             2019  |   .0753871   .0426401     1.77   0.077    -.0082652    .1590395
+                   |
+             _cons |   .6046523   .0300489    20.12   0.000     .5457017    .6636029
+------------------------------------------------------------------------------------
+
+. assert "`e(vce)'" == "robust"
+
+. estimates store model_3_1
+
+. estimates save "`results'/model.ster", replace
+(note: file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/model.ster not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/model.ster saved
+
+. 
+. * Прежний классический RESET; этот тест не использует робастную ковариацию.
+. estat ovtest
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of result_ratio
+
+H0: Model has no omitted variables
+
+F(3, 1273) =   1.59
+  Prob > F = 0.1898
+
+. scalar reset_F = r(F)
+
+. scalar reset_df = r(df)
+
+. scalar reset_df_r = r(df_r)
+
+. scalar reset_p = r(p)
+
+. 
+. * Прежняя проверка Уайта по остаткам текущей модели
+. capture noisily estat imtest, white
+
+White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+  chi2(117) = 145.07
+Prob > chi2 = 0.0402
+
+Cameron & Trivedi's decomposition of IM-test
+
+--------------------------------------------------
+              Source |       chi2     df         p
+---------------------+----------------------------
+  Heteroskedasticity |     145.07    117    0.0402
+            Skewness |     114.73     22    0.0000
+            Kurtosis |      52.52      1    0.0000
+---------------------+----------------------------
+               Total |     312.33    140    0.0000
+--------------------------------------------------
+
+. local white_rc = _rc
+
+. if `white_rc' != 0 {
+.     display as text "WHITE_TEST_NOT_COMPUTED: return code = `white_rc'"
+. }
+
+. else {
+.     scalar white_chi2 = r(chi2)
+.     scalar white_df = r(df)
+.     scalar white_p = r(p)
+. }
+
+. 
+. * Остатки только для выборки регрессии
+. predict double residual if e(sample), residuals
+(105 missing values generated)
+
+. 
+. * Within R2 отдельно от общего R2, включающего индикаторы чемпионатов
+. egen double championship_mean_y = mean(result_ratio) if e(sample), by(year)
+(105 missing values generated)
+
+. generate double within_y_sq = (result_ratio - championship_mean_y)^2 if e(sample)
+(105 missing values generated)
+
+. quietly summarize within_y_sq if e(sample), meanonly
+
+. scalar r2_within = 1 - e(rss)/r(sum)
+
+. display as text "WITHIN_R2 = " as result %12.8f r2_within
+WITHIN_R2 =   0.25462751
+
+. display as text "RESIDUAL_DF = " as result e(df_r)
+RESIDUAL_DF = 1276
+
+. display as text "RESET_P = " as result %12.8f reset_p
+RESET_P =   0.18983671
+
+. display as text "WHITE_RETURN_CODE = " as result `white_rc'
+WHITE_RETURN_CODE = 0
+
+. 
+. tempname diagnostic_file
+
+. file open `diagnostic_file' using "`results'/diagnostics.csv", write text replace
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/diagnostics.csv not found)
+
+. file write `diagnostic_file' "metric,value" _n
+
+. file write `diagnostic_file' "N," (e(N)) _n
+
+. file write `diagnostic_file' "r2_overall," %16.12f (e(r2)) _n
+
+. file write `diagnostic_file' "r2_within," %16.12f (r2_within) _n
+
+. file write `diagnostic_file' "residual_df," (e(df_r)) _n
+
+. file write `diagnostic_file' "reset_F," %16.12f (reset_F) _n
+
+. file write `diagnostic_file' "reset_df," (reset_df) _n
+
+. file write `diagnostic_file' "reset_df_r," (reset_df_r) _n
+
+. file write `diagnostic_file' "reset_p," %16.12f (reset_p) _n
+
+. file write `diagnostic_file' "white_return_code,`white_rc'" _n
+
+. if `white_rc' == 0 {
+.     file write `diagnostic_file' "white_chi2," %16.12f (white_chi2) _n
+.     file write `diagnostic_file' "white_df," (white_df) _n
+.     file write `diagnostic_file' "white_p," %16.12f (white_p) _n
+. }
+
+. file close `diagnostic_file' 
+
+. 
+. twoway scatter residual year, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Год") ytitle("Остаток") ///
+>     title("model_3.1: остатки по годам") ///
+>     name(residuals_year, replace)
+
+. graph export "`graphs'/residuals_year.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_year.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_year.png written in PNG format
+
+. 
+. twoway scatter residual ln_player1_exp, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт игрока 1)") ytitle("Остаток") ///
+>     title("Остатки: игрок 1") ///
+>     name(residuals_player1, replace)
+
+. graph export "`graphs'/residuals_player1.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_player1.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_player1.png written in PNG format
+
+. 
+. twoway scatter residual ln_player2_exp, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт игрока 2)") ytitle("Остаток") ///
+>     title("Остатки: игрок 2") ///
+>     name(residuals_player2, replace)
+
+. graph export "`graphs'/residuals_player2.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_player2.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_player2.png written in PNG format
+
+. 
+. twoway scatter residual ln_exp_interaction, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("ln(1 + опыт 1) × ln(1 + опыт 2)") ytitle("Остаток") ///
+>     title("Остатки: взаимодействие опытов") ///
+>     name(residuals_interaction, replace)
+
+. graph export "`graphs'/residuals_interaction.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_interaction.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_interaction.png written in PNG format
+
+. 
+. twoway scatter residual home, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("Домашний чемпионат (0/1)") ytitle("Остаток") ///
+>     title("Остатки: home") ///
+>     name(residuals_home, replace)
+
+. graph export "`graphs'/residuals_home.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home.png written in PNG format
+
+. 
+. twoway scatter residual home_ln_sum, ///
+>     mcolor(blue) msize(small) ///
+>     yline(0, lcolor(red) lpattern(dash)) ///
+>     xtitle("home × (L1 + L2)") ytitle("Остаток") ///
+>     title("Home × сумма логарифмов") ///
+>     name(residuals_home_sum, replace)
+
+. graph export "`graphs'/residuals_home_sum.png", replace width(1800)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home_sum.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home_sum.png written in PNG format
+
+. 
+. graph combine residuals_player1 residuals_player2 residuals_interaction, ///
+>     cols(3) ycommon xsize(15) ysize(5) ///
+>     name(residuals_experience, replace)
+
+. graph export "`graphs'/residuals_experience.png", replace width(3300)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_experience.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_experience.png written in PNG format
+
+. 
+. graph combine residuals_home residuals_home_sum, ///
+>     cols(2) ycommon xsize(10) ysize(5) ///
+>     note("L1 = ln(1 + опыт 1); L2 = ln(1 + опыт 2)") ///
+>     name(residuals_home_effects, replace)
+
+. graph export "`graphs'/residuals_home_effects.png", replace width(2200)
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home_effects.png not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/graphs/model_3.1/residuals_home_effects.png written in PNG format
+
+. 
+. * Экспорт коэффициентов с робастными SE и соответствующими p и интервалами
+. assert "`e(vce)'" == "robust"
+
+. tempname handle
+
+. tempfile coefficients
+
+. postfile `handle' str40 term str20 covariance double coefficient se t p lower upper N r2 using `coefficients'
+
+. local terms "ln_player1_exp ln_player2_exp ln_exp_interaction home home_ln_sum _cons"
+
+. foreach term of local terms {
+  2.     local b = _b[`term']
+  3.     local se = _se[`term']
+  4.     local t = `b'/`se'
+  5.     local p = 2*ttail(e(df_r), abs(`t'))
+  6.     local c = invttail(e(df_r), .025)
+  7.     post `handle' ("`term'") ("HC1_robust") (`b') (`se') (`t') (`p') ///
+>         (`b'-`c'*`se') (`b'+`c'*`se') (e(N)) (e(r2))
+  8. }
+
+. postclose `handle'
+
+. preserve
+
+.     use `coefficients', clear
+
+.     export delimited using "`results'/coefficients.csv", replace
+(file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/coefficients.csv not found)
+file /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/coefficients.csv saved
+
+. restore
+
+. estimates restore model_3_1
+(results model_3_1 are active now)
+
+. log close
+      name:  <unnamed>
+       log:  /Users/akhuseiinov/Documents/ChatGPT/Учеба/work/starclass_model_3_1_robust_no_weather/results/model_3.1/stata_output.log
+  log type:  text
+ closed on:  27 Nov 2026, 20:35:21
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
